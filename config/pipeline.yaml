@@ -1,0 +1,18 @@
+input_format: csv
+output_format: parquet
+partition_column: event_date
+timestamp_column: event_ts
+dedupe_keys:
+  - event_id
+aggregate_metrics:
+  - latency_ms
+  - throughput
+quality:
+  max_null_rate: 0.05
+  max_duplicate_rate: 0.02
+  required_columns:
+    - event_id
+    - device_id
+    - event_ts
+    - metric
+    - value
